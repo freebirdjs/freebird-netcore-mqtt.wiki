@@ -5,11 +5,15 @@
 
 **freebird-netcore-mqtt** is the network controller (netcore) with managment facilities ready for freebird.  
 
+<br />
+
 <a name="Installation"></a>
 ## 2. Installation
 
 > $ npm install freebird-netcore-mqtt --save
   
+<br />
+
 <a name="Usage"></a>
 ## 3. Basic Usage
 
@@ -42,6 +46,8 @@ freebird.registerNetcore(mqttCore, function (err) {
     }
 });
 ```
+
+<br />
 
 <a name="APIs"></a>
 ## 4. Table of APIs
@@ -98,8 +104,3 @@ Netcore provides you with the following APIs, please go to [Netcore APIs](#) for
 | gadExec        | Remotely invoke a procedure of the specified gadget on a device.                                 |  
 | getReportCfg   | Get the attribute report/notification settings of a gadget.                                      |  
 | setReportCfg   | Set the attribute report/notification configuration of a gadget.                                 |  
-
-<a name="Standalone"></a>
-## 5. Appendix: Netcore Standalone
-
-By default, **freebird-netcore-mqtt** is designed to operate with the freebird framework. But you still can use it as a standalone network manager if you like. Please see [How to Use a Netcore Standalone](#) for more details.  
