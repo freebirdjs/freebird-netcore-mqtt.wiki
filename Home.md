@@ -1,15 +1,6 @@
-# freebird-netcore-mqtt
-A mqtt machine network core for freebird framework.  
+<br />
 
-## Table of Contents
-
-1. [Overiew](#Overiew)  
-2. [Installation](#Installation)  
-3. [Basic Usage](#Basic)  
-4. [APIs](#APIs)  
-5. [Appendix: Netcore Standalone](#Standalone)  
-
-<a name="Overiew"></a>
+<a name="Overview"></a>
 ## 1. Overview
 
 **freebird-netcore-mqtt** is the network controller (netcore) with managment facilities ready for freebird.  
@@ -19,7 +10,7 @@ A mqtt machine network core for freebird framework.
 
 > $ npm install freebird-netcore-mqtt --save
   
-<a name="Basic"></a>
+<a name="Usage"></a>
 ## 3. Basic Usage
 
 * To use this netcore with freebird, register it to freebird in your app:  
@@ -53,10 +44,11 @@ freebird.registerNetcore(mqttCore, function (err) {
 ```
 
 <a name="APIs"></a>
-## 4. APIs
+## 4. Table of APIs
 
 Netcore provides you with the following APIs, please go to [Netcore APIs](#) for their usage.  
   
+<a name="API_Basic"></a>
 * Netcore  
 
 | Medthod      | Description                                                                            |  
@@ -67,7 +59,8 @@ Netcore provides you with the following APIs, please go to [Netcore APIs](#) for
 | isEnabled    | To see if this netcore is enabled.                                                     |  
 | isRegistered | To see if this netcore is registered to freebird framework.                            |  
 | dump         | Dump information about the netcore.                                                    |  
-
+  
+<a name="API_Net"></a>
 * Network Management  
 
 | Medthod        | Description                                                                                      |  
