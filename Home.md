@@ -78,8 +78,8 @@ var mqttCore = createMqttCore('my_mqtt_core');
 * Create a netcore that will start on a specified port
 
 ```js
-var createCore = require('freeebird-netcore-mqtt');
-var mqttCore = createCore('my_mqtt_core', {
+var createMqttCore= require('freeebird-netcore-mqtt');
+var mqttCore = createMqttCore('my_mqtt_core', {
     broker: {
         port: 9000
     }
@@ -91,7 +91,7 @@ var mqttCore = createCore('my_mqtt_core', {
 *************************************************  
 * Basic Methods 
 
-The **freebird-netcore-mqtt** module exports a function `createCore()` for you to create a MQTT netcore.
+The **freebird-netcore-mqtt** module exports a function `createMqttCore()` for you to create a MQTT netcore.
 
 | Medthod      | Description                                                                            |  
 |--------------|----------------------------------------------------------------------------------------|  
