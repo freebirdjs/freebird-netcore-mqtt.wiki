@@ -3,7 +3,7 @@
 <a name="Overview"></a>
 ## 1. Overview
 
-**freebird-netcore-mqtt** is the network controller (netcore) with managment facilities ready for freebird.  
+**freebird-netcore-mqtt** is the network controller (netcore) with managment facilities ready for freebird IoT framework.  
 
 <br />
 
@@ -17,34 +17,22 @@
 <a name="Usage"></a>
 ## 3. Basic Usage
 
-* To use this netcore with freebird, register it to freebird in your app:  
+* To use this netcore, simply register it when creating the freebird server:  
 
 ```js
-var http = require('http'),
-    Freebird = require('freebird'),
-    mqttCore = require('freeebird-netcore-mqtt');
+var Freebird = require('freebird'),
+    mqttCore = require('freeebird-netcore-mqtt')();
 
-var httpServer,
-    freebird;
+// Create the freebird server and register the freeebird-netcore-mqtt to it
+var freebird = new Freebird([ mqttCore ]);
 
-httpServer = http.createServer();
-httpServer.listen(3000);
-freebird = new Freebird(httpServer);
-
-// register freeebird-netcore-mqtt to freebird
-freebird.registerNetcore(mqttCore, function (err) {
-    if (err) {
-        console.log('err');
-    } else {
-        // after registered this netcore, simply start the freebird server
-        freebird.start(function (err) {
-            var mqttCoreName = mqttCore.getName();      // 'freeebird-netcore-mqtt'
-            freebird.net.permitJoin(mqttCoreName, 180); // Let your mqtt peripheral machines join the network
-        });
-
-        // That's it!
-    }
+// Simply start the freebird server
+freebird.start(function (err) {
+    var mqttCoreName= mqttCore.getName();    // 'freebird-netcore-mqtt'
+    freebird.permitJoin(mqttCoreName, 180);  // Let your mqtt peripheral machines join the network
 });
+
+// That's it!
 ```
 
 <br />
