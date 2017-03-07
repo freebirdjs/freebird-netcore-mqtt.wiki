@@ -7,6 +7,6 @@
 **3. [Basic Usage](#Usage)**
 
 **4. [Table of APIs](#APIs)**
-   * [Netcore Creation](#API_Create)
+   * [createCore()](#API_Create)
    * [Basic Methods](#API_Basic)
    * [Network Management](#API_Net)
