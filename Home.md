@@ -42,52 +42,48 @@ freebird.start(function (err) {
 <a name="APIs"></a>
 ## 4. Table of APIs
 
-Netcore provides you with the following APIs, please go to [Netcore APIs](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreClass.md#netcore-class) for their usage.  
+Netcore provides you with the following APIs, please go to [Netcore APIs](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreClass.md#netcore-class) for their usage. The only thing introduced here is the `createNetcore()` API that exported by the **freebird-netcore-mqtt** module.  
   
 <a name="API_Create"></a>  
 <br />
 *************************************************  
-### createCore(subModule[, spConfig])  
-Create a BLE netcore with `cc-bnp` or `noble` sub-module.  
-
-* With `cc-bnp` sub-module: `createBleCore('cc-bnp', spConfig)`
-* With `noble` sub-module: `createBleCore('noble')`
+### createCore([name][, settings])  
+Create a MQTT netcore with a given name (optional) and the broker settings (optional).  
 
 **Arguments**  
 
-* `subModule` (*String*): `subModule` can be either a string of `'cc-bnp'` or `'noble'` to specify the sub-module.  
-* `spConfig` (*Object*): This value-object has two properties `path` and `options` to configure the serial port.  
+1. `name` (*String*): The netcore name. A default name `'freebird-netcore-mqtt'` will be used if not given.  
+2. `settings` (*Object*): Optional settings for the netcore. 
 
-    * `path`: A string that refers to the serial-port system path, e.g., `'/dev/ttyUSB0'`.  
-    * `options`: An object to set up the [seiralport configuration options](https://www.npmjs.com/package/serialport#serialport-path-options-opencallback).  
+    | Property       | Type    | Description                                                                                                                                                                         |
+    |----------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | broker         | Object  | Broker settings in shape of `{ port, backend }`, where backend is a `pubsubsettings` object given in [Mosca wiki page](https://github.com/mcollina/mosca/wiki/Mosca-advanced-usage). You can set up your own MQTT backend, like mongoDB, Redis, Mosquitto, or RabbitMQ, through this option. |
+    | account        | Object  | Set default account with a `{ username, password }` object, where username and password are strings. Default is `null` to accept all incoming Clients.                               |
+    | reqTimeout     | Number  | Number of milliseconds, a global timeout for all requests.                                                                                                                          |
+    | dbPath         | String  | Set database file path, default is `__dirname + '/database/mqtt.db'`.                                                                                                                |
 
 **Returns**  
 
-- (*Object*): bleCore  
+- (*Object*): netcore  
 
 **Example**  
 
-* Using `cc-bnp` as a sub-module:  
+* Create a netcore and name it
 
 ```js
-var createBleCore = require('freeebird-netcore-ble');
-
-var bleCore = createBleCore('cc-bnp', {
-        path: '/dev/ttyUSB0',
-        options: {
-            baudRate: 115200,   // default value
-            rtscts: true,       // default value
-            flowControl: true   // default value
-        }
-    });
+var createCore = require('freeebird-netcore-mqtt');
+var mqttCore = createCore('my_mqtt_core');
 ```
 
-* Using noble as a sub-module:  
+* Create a netcore that will start on a specified port
 
 ```js
-var createBleCore = require('freeebird-netcore-ble');
-
-var bleCore = createBleCore('noble');
+var createCore = require('freeebird-netcore-mqtt');
+var mqttCore = createCore('my_mqtt_core', {
+    broker: {
+        port: 9000
+    }
+});
 ```
 
 <a name="API_Basic"></a>
