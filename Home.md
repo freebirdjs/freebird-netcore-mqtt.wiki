@@ -42,10 +42,12 @@ freebird.start(function (err) {
 <a name="APIs"></a>
 ## 4. Table of APIs
 
-Netcore provides you with the following APIs, please go to [Netcore APIs](#) for their usage.  
+Netcore provides you with the following APIs, please go to [Netcore APIs](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreClass.md#netcore-class) for their usage.  
   
 <a name="API_Basic"></a>
-* Netcore  
+* Basic Methods 
+
+The **freebird-netcore-mqtt** module exports a function `createCore()` for you to create a MQTT netcore.
 
 | Medthod      | Description                                                                            |  
 |--------------|----------------------------------------------------------------------------------------|  
