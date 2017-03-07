@@ -42,7 +42,7 @@ freebird.start(function (err) {
 <a name="APIs"></a>
 ## 4. Table of APIs
 
-Netcore provides you with the following APIs, please go to [Netcore APIs](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreClass.md#netcore-class) for their usage. The only thing introduced here is the `createNetcore()` API that exported by the **freebird-netcore-mqtt** module.  
+Netcore provides you with APIs summarized in the following table, please go to [Netcore APIs](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreClass.md#netcore-class) for their usage. The only thing you should know here is the `createNetcore()` API that exported by the **freebird-netcore-mqtt** module.  
   
 <a name="API_Create"></a>  
 <br />
@@ -96,10 +96,11 @@ The **freebird-netcore-mqtt** module exports a function `createCore()` for you t
 | Medthod      | Description                                                                            |  
 |--------------|----------------------------------------------------------------------------------------|  
 | getName      | Get name of this netcore.                                                              |  
-| enable       | Enable this netcore.                                                                   |  
-| disable      | Disable this netcore.                                                                  |  
 | isEnabled    | To see if this netcore is enabled.                                                     |  
 | isRegistered | To see if this netcore is registered to freebird framework.                            |  
+| isJoinable   | To see if this netcore is currently allowing devices to join the network.              |  
+| enable       | Enable this netcore.                                                                   |  
+| disable      | Disable this netcore.                                                                  |  
 | dump         | Dump information about the netcore.                                                    |  
   
 <a name="API_Net"></a>
@@ -113,32 +114,13 @@ The **freebird-netcore-mqtt** module exports a function `createCore()` for you t
 | stop           | Stop the network. All functions are disabled.                                                    |  
 | reset          | Reset the netcore. Soft reset just restart the netcore, and hard reset will clear the blacklist. |  
 | permitJoin     | Allow or disallow devices to join the network.                                                   |  
-| isJoinable     | Checks if the netcore is currently allowing devices to join its network.                         |  
+| remove         | Remove a remote device from the network.                                                         |  
+| ban            | Ban a device from the network. Banned device can never join the network unless you unban it.     |  
+| unban          | Unban a device.                                                                                  |  
+| ping           | Ping a remote device.                                                                            |  
+| maintain       | Maintain all remote devices managed by the netcore.                                              |  
 | getTraffic     | Get traffic records.                                                                             |  
-| resetTxTraffic | Reset record of TX traffic.                                                                      |  
-| resetRxTraffic | Reset record of RX traffic.                                                                      |  
+| resetTraffic   | Reset record of the traffic.                                                                     |  
 | getBlacklist   | Get blacklist of the banned devices. Use `ban()` to put a device into blacklist.                 |  
 | clearBlacklist | Clear the blacklist. Use `unban()` to release a device from blacklist.                           |  
-
-* Device Management  
-
-| Medthod       | Description                                                                                             |  
-|---------------|---------------------------------------------------------------------------------------------------------|  
-| isBlacklisted | To see if a device is blocked with its permanent address given.                                         |  
-| remove        | Remove a device from the network.                                                                       |  
-| ban           | Ban a device from the network.                                                                          |  
-| unban         | Release a banned device from the blacklist.                                                             |  
-| ping          | Ping a remote device.                                                                                   |  
-| devRead       | Remotely read an attribute from the specified device.                                                   |  
-| devWrite      | Remotely write an attribute value to the specified device.                                              |  
-| identify      | Identify a device. If the remote device supports this feature, you may see it blinking leds or buzzing. |  
-
-* Gadget Management  
-
-| Medthod        | Description                                                                                      |  
-|----------------|--------------------------------------------------------------------------------------------------|  
-| gadRead        | Remotely read an attribute from the specified gadget on a device.                                |  
-| gadWrite       | Remotely write an attribute value to the specified gadget on a device.                           |  
-| gadExec        | Remotely invoke a procedure of the specified gadget on a device.                                 |  
-| getReportCfg   | Get the attribute report/notification settings of a gadget.                                      |  
-| setReportCfg   | Set the attribute report/notification configuration of a gadget.                                 |  
+| isBlacklisted  | To see if a device is banned.                                                                    |  
