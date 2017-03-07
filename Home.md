@@ -48,7 +48,7 @@ Netcore provides you with APIs summarized in the following table, please go to [
 <br />
 *************************************************  
 ### createMqttCore([name][, settings])  
-Create a MQTT netcore with a given name (optional) and the broker settings (optional).  
+The **freebird-netcore-mqtt** module exports a function `createMqttCore()` for you to create a MQTT netcore with a given name (optional) and the broker settings (optional).  
 
 **Arguments**  
 
@@ -90,8 +90,6 @@ var mqttCore = createMqttCore('my_mqtt_core', {
 <br />
 *************************************************  
 * Basic Methods 
-
-The **freebird-netcore-mqtt** module exports a function `createMqttCore()` for you to create a MQTT netcore.
 
 | Medthod      | Description                                                                            |  
 |--------------|----------------------------------------------------------------------------------------|  
