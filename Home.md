@@ -29,7 +29,9 @@ var freebird = new Freebird([ mqttCore ]);
 // Simply start the freebird server
 freebird.start(function (err) {
     var mqttCoreName= mqttCore.getName();    // 'freebird-netcore-mqtt'
-    freebird.permitJoin(mqttCoreName, 180);  // Let your mqtt peripheral machines join the network
+
+    // Let your mqtt peripheral machines join the network
+    freebird.permitJoin(mqttCoreName, 180);
 });
 
 // That's it!
