@@ -7,6 +7,6 @@
 **3. [Basic Usage](#Usage)**
 
 **4. [Table of APIs](#APIs)**
-   * [createCore()](#API_Create)
+   * [createMqttCore()](#API_Create)
    * [Basic Methods](#API_Basic)
    * [Network Management](#API_Net)
