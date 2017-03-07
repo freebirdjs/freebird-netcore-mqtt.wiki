@@ -44,9 +44,9 @@ freebird.start(function (err) {
 
 Netcore provides you with the following APIs, please go to [Netcore APIs](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreClass.md#netcore-class) for their usage.  
   
+<a name="API_Create"></a>  
 <br />
 *************************************************  
-<a name="API_Create"></a>  
 ### createCore(subModule[, spConfig])  
 Create a BLE netcore with `cc-bnp` or `noble` sub-module.  
 
@@ -90,9 +90,9 @@ var createBleCore = require('freeebird-netcore-ble');
 var bleCore = createBleCore('noble');
 ```
 
+<a name="API_Basic"></a>
 <br />
 *************************************************  
-<a name="API_Basic"></a>
 * Basic Methods 
 
 The **freebird-netcore-mqtt** module exports a function `createCore()` for you to create a MQTT netcore.
@@ -106,9 +106,9 @@ The **freebird-netcore-mqtt** module exports a function `createCore()` for you t
 | isRegistered | To see if this netcore is registered to freebird framework.                            |  
 | dump         | Dump information about the netcore.                                                    |  
   
+<a name="API_Net"></a>
 <br />
 *************************************************  
-<a name="API_Net"></a>
 * Network Management  
 
 | Medthod        | Description                                                                                      |  
