@@ -44,9 +44,54 @@ freebird.start(function (err) {
 
 Netcore provides you with the following APIs, please go to [Netcore APIs](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreClass.md#netcore-class) for their usage.  
   
-<a name="API_Create"></a>
-* Netcore Creation
-  
+<br />
+*************************************************  
+<a name="API_Create"></a>  
+### createCore(subModule[, spConfig])  
+Create a BLE netcore with `cc-bnp` or `noble` sub-module.  
+
+* With `cc-bnp` sub-module: `createBleCore('cc-bnp', spConfig)`
+* With `noble` sub-module: `createBleCore('noble')`
+
+**Arguments**  
+
+* `subModule` (*String*): `subModule` can be either a string of `'cc-bnp'` or `'noble'` to specify the sub-module.  
+* `spConfig` (*Object*): This value-object has two properties `path` and `options` to configure the serial port.  
+
+    * `path`: A string that refers to the serial-port system path, e.g., `'/dev/ttyUSB0'`.  
+    * `options`: An object to set up the [seiralport configuration options](https://www.npmjs.com/package/serialport#serialport-path-options-opencallback).  
+
+**Returns**  
+
+- (*Object*): bleCore  
+
+**Example**  
+
+* Using `cc-bnp` as a sub-module:  
+
+```js
+var createBleCore = require('freeebird-netcore-ble');
+
+var bleCore = createBleCore('cc-bnp', {
+        path: '/dev/ttyUSB0',
+        options: {
+            baudRate: 115200,   // default value
+            rtscts: true,       // default value
+            flowControl: true   // default value
+        }
+    });
+```
+
+* Using noble as a sub-module:  
+
+```js
+var createBleCore = require('freeebird-netcore-ble');
+
+var bleCore = createBleCore('noble');
+```
+
+<br />
+*************************************************  
 <a name="API_Basic"></a>
 * Basic Methods 
 
@@ -61,6 +106,8 @@ The **freebird-netcore-mqtt** module exports a function `createCore()` for you t
 | isRegistered | To see if this netcore is registered to freebird framework.                            |  
 | dump         | Dump information about the netcore.                                                    |  
   
+<br />
+*************************************************  
 <a name="API_Net"></a>
 * Network Management  
 
